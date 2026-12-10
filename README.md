@@ -153,7 +153,7 @@ gosh -l ./mini-eval.scm
 ```
 
 ```
-gosh> (my-repl)
+gosh$ (my-repl)
 mini> (+ 1 2 3)
 6
 mini> (def (make-adder n) (lambda (x) (+ n x)))

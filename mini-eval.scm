@@ -4,7 +4,7 @@
 ;;;;
 ;;;; 使い方:
 ;;;;   $ gosh -l ./mini-eval.scm
-;;;;   gosh> (my-repl)
+;;;;   gosh$ (my-repl)
 ;;;;   mini> (+ 1 2 3)
 ;;;;   6
 
