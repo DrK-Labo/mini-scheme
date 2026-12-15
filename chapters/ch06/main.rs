@@ -3,14 +3,14 @@
 /// トークンの種類
 #[derive(Debug, Clone, PartialEq)]
 enum Token {
-    LParen,           // (
-    RParen,           // )
-    Number(f64),      // 数値
-    Str(String),      // 文字列
-    Bool(bool),       // #t, #f
-    Symbol(String),   // シンボル
-    Quote,            // '
-    Dot,              // .
+    LParen,
+    RParen,
+    Number(f64),
+    Str(String),
+    Bool(bool),
+    Symbol(String),
+    Quote,
+    Dot,
 }
 
 /// 文字列をトークン列に分解する
@@ -128,6 +128,7 @@ where
     s
 }
 
+/// '-' の次に数字が来るかどうかを判定する（負の数の判定用）
 fn is_digit_ahead(chars: &mut std::iter::Peekable<std::str::Chars>) -> bool {
     let mut clone = chars.clone();
     clone.next();

@@ -141,6 +141,7 @@ where
     s
 }
 
+/// '-' の次に数字が来るかどうかを判定する（負の数の判定用）
 fn is_digit_ahead(chars: &mut std::iter::Peekable<std::str::Chars>) -> bool {
     let mut clone = chars.clone();
     clone.next();
@@ -174,13 +175,14 @@ fn parse(tokens: &[Token]) -> Result<(Value, &[Token]), String> {
                     if list.is_empty() {
                         return Err("Unexpected '.' at start of list".to_string());
                     }
-                    rest = &rest[1..];
+                    rest = &rest[1..]; // '.' を消費
                     let (tail, remaining) = parse(rest)?;
                     rest = remaining;
                     if rest.is_empty() || rest[0] != Token::RParen {
                         return Err("Expected ')' after dotted pair tail".to_string());
                     }
-                    rest = &rest[1..];
+                    rest = &rest[1..]; // ')' を消費
+                    // 正規化: (1 . (2 3)) は (1 2 3) と同じ
                     return match tail {
                         Value::Nil => Ok((Value::List(list), rest)),
                         Value::List(mut elems) => {

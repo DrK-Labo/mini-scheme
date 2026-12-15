@@ -1,6 +1,4 @@
-// tests/integration.rs — 完成版バイナリの統合テスト
-//
-// cargo test --test integration で実行
+// tests/integration.rs
 
 use std::io::Write;
 use std::process::{Command, Stdio};
@@ -25,9 +23,6 @@ fn run_repl(input: &str) -> String {
 }
 
 /// 出力からプロンプトやバナーを除去し、結果行だけ返す
-///
-/// REPL の出力は "mini> 6" のように prompt + 結果が同一行になる。
-/// prompt 部分を剥がして結果だけを取り出す。
 fn extract_results(output: &str) -> Vec<String> {
     let mut results = Vec::new();
     for line in output.lines() {

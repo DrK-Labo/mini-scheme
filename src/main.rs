@@ -252,6 +252,7 @@ where
     s
 }
 
+/// '-' の次に数字が来るかどうかを判定する（負の数の判定用）
 fn is_digit_ahead(chars: &mut std::iter::Peekable<std::str::Chars>) -> bool {
     let mut clone = chars.clone();
     clone.next();
@@ -285,14 +286,14 @@ fn parse(tokens: &[Token]) -> Result<(Value, &[Token]), String> {
                     if list.is_empty() {
                         return Err("Unexpected '.' at start of list".to_string());
                     }
-                    rest = &rest[1..]; // ドットを消費
+                    rest = &rest[1..]; // '.' を消費
                     let (tail, remaining) = parse(rest)?;
                     rest = remaining;
                     if rest.is_empty() || rest[0] != Token::RParen {
                         return Err("Expected ')' after dotted pair tail".to_string());
                     }
                     rest = &rest[1..]; // ')' を消費
-                    // 正規化
+                    // 正規化: (1 . (2 3)) は (1 2 3) と同じ
                     return match tail {
                         Value::Nil => Ok((Value::List(list), rest)),
                         Value::List(mut elems) => {
@@ -457,6 +458,7 @@ fn eval_lambda(elems: &[Value], env: &EnvRef) -> Result<Value, String> {
     if elems.len() < 3 {
         return Err("lambda requires parameters and body".to_string());
     }
+    // collect() は、引数がすべてシンボルなら名前の一覧を返し、そうでなければ最初の Err を返す
     let params: Result<Vec<String>, String> = match &elems[1] {
         Value::List(p) => p
             .iter()
@@ -483,6 +485,8 @@ fn eval_begin(elems: &[Value], env: &EnvRef) -> Result<Value, String> {
     Ok(result)
 }
 
+/// eval_begin と同じ処理を、先頭に `begin` が付かない式の並びに行う。
+/// cond の節の本体と let の本体が、この形で渡される。
 fn eval_begin_slice(exprs: &[Value], env: &EnvRef) -> Result<Value, String> {
     let mut result = Value::Nil;
     for expr in exprs {
@@ -518,6 +522,8 @@ fn set_in_env(name: &str, val: Value, env: &EnvRef) -> Result<(), String> {
     }
 }
 
+/// 標準の cond の一部だけに対応する。どの節にもテストと本体が要る。
+/// テストだけの節と `=>` は使えない。どの節にも当たらなければ Nil を返す。
 fn eval_cond(elems: &[Value], env: &EnvRef) -> Result<Value, String> {
     for clause in &elems[1..] {
         match clause {
@@ -794,6 +800,8 @@ fn builtin_cons(args: &[Value]) -> Result<Value, String> {
     }
 }
 
+/// eq? が比べるのはアトムだけ。中身が同じリスト同士でも #f になる。
+/// リストの中身まで比べるのは equal?。
 fn builtin_eq(args: &[Value]) -> Result<Value, String> {
     if args.len() != 2 {
         return Err("eq? requires exactly 2 arguments".to_string());
@@ -952,13 +960,13 @@ fn main() {
 mod tests {
     use super::*;
 
-    // ヘルパー: 入力を評価して Value を返す
+    /// 入力を評価して Value を返す
     fn eval_input(input: &str) -> Result<Value, String> {
         let env = make_global_env();
         run(input, &env)
     }
 
-    // ヘルパー: 複数式を同一環境で評価し最後の値を返す
+    /// 複数式を同一環境で評価し最後の値を返す
     fn eval_program(inputs: &[&str]) -> Result<Value, String> {
         let env = make_global_env();
         let mut result = Value::Nil;
@@ -968,12 +976,12 @@ mod tests {
         Ok(result)
     }
 
-    // ヘルパー: 評価結果の Display 文字列を返す
+    /// 評価結果の Display 文字列を返す
     fn eval_str(input: &str) -> String {
         format!("{}", eval_input(input).unwrap())
     }
 
-    // ヘルパー: 複数式の最終結果の Display 文字列を返す
+    /// 複数式の最終結果の Display 文字列を返す
     fn eval_program_str(inputs: &[&str]) -> String {
         format!("{}", eval_program(inputs).unwrap())
     }
