@@ -18,6 +18,8 @@ gosh -l ./mini-eval.scm
 
 Gauche は、`./` で始まらない名前のファイルを、今いるフォルダではなくライブラリの置き場所から探します。
 
+ほかの訂正と、Version 1.1 で直したところの一覧は [BOOK_CHANGES.md](BOOK_CHANGES.md) にあります。
+
 ## 動かしてみる
 
 ```bash

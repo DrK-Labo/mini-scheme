@@ -9,6 +9,9 @@
 
 書籍『Rustで作るSchemeインタプリタ』Version 1.1 に対応。
 
+### Added
+- `BOOK_CHANGES.md` — 書籍の Version 1.0 から 1.1 で直したところの一覧。`README.md` の「本の訂正」からリンク
+
 ### Fixed
 - `(def)` を評価するとインタプリタがパニックしていた。長さ検査より先に `elems[1]` を
   参照していたのが原因で、`Err` を返すように修正（`eval_define`）
