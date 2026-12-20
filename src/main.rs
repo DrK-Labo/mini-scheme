@@ -800,7 +800,7 @@ fn builtin_cons(args: &[Value]) -> Result<Value, String> {
     }
 }
 
-/// eq? が比べるのはアトムだけ。中身が同じリスト同士でも #f になる。
+/// eq? が値で比べるのは、シンボル・数値・真偽値・空リストだけ。中身が同じリスト同士でも #f になる。
 /// リストの中身まで比べるのは equal?。
 fn builtin_eq(args: &[Value]) -> Result<Value, String> {
     if args.len() != 2 {

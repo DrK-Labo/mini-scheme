@@ -63,7 +63,7 @@ fn repl_def_and_call() {
 #[test]
 fn repl_nil_is_printed() {
     // Nil は空リストとして表示する。(cdr '(1)) のような正当な結果を
-    // 握り潰さないため（2026-08-22。それ以前は非表示にしていた）
+    // 握り潰さないため（Version 1.0 では非表示にしていた）
     let out = run_repl("(begin)\n(+ 1 1)\n(exit)\n");
     let results = extract_results(&out);
     assert_eq!(results, vec!["()", "2"]);
