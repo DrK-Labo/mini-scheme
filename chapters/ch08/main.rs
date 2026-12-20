@@ -706,7 +706,7 @@ fn main() {
         "x",
         "(def (square n) (* n n))",
         "(square 7)",
-        r#"(if #t "yes" "no")"#,
+        "(if #t \"yes\" \"no\")",
         "(def (factorial n) (if (<= n 1) 1 (* n (factorial (- n 1)))))",
         "(factorial 10)",
     ];
