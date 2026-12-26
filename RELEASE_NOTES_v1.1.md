@@ -26,7 +26,7 @@ https://github.com/DrK-Labo/mini-scheme/blob/main/BOOK_CHANGES.md
 
 ## 英語版のコード
 
-`en` ブランチのタグ `v1.1-en` は、この `v1.1` とコードが同じで、コメントだけが英語です。
+`en` ブランチのタグ `v1.1-en` は、この `v1.1` と動作が同じで、コメントが英語です。
 
 ## 取得のしかた
 
