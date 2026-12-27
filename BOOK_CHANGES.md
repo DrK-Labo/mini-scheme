@@ -11,7 +11,7 @@ Version 1.1 では、Version 1.0 の本文・コード・付録・図の誤り�
 
 ### 2.1: 前提の Rust のバージョン
 
-前提は Rust 1.77 以降ではなく、**1.85 以降**です。リポジトリの `Cargo.toml` が `edition = "2024"` を指定しているので、それより古い Rust ではビルドできません。`rustc --version` で確かめて、古ければ `rustup update` で更新してください。
+前提は Rust 1.77 以降ではなく、**1.85 以降**です。リポジトリの `Cargo.toml` が `edition = "2024"` を指定しているので、それより古い Rust ではビルドできません。`rustc --version` で確かめて、古ければ更新してください（Homebrew で入れた場合は `brew upgrade rust`、rustup で入れた場合は `rustup update`）。
 
 ### 4.5: `gosh -l mini-eval.scm` がファイルを見つけられない
 

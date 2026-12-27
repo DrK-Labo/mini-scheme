@@ -83,7 +83,7 @@ Bye!
 ; => 3628800
 ```
 
-`def` の右辺で名前を一切使わずに、再帰関数を構築しています。λ計算の Y コンビネータが mini-scheme でそのまま動く、という実例。詳しくは Zenn 記事「[Y Combinator という名前の話](https://zenn.dev/drk_laboratory)」を参照。
+`def` の右辺で自分自身の名前を使わずに、再帰関数を構築しています。λ計算の Y コンビネータが mini-scheme でそのまま動く、という実例。詳しくは Zenn 記事「[Y Combinator という名前の話](https://zenn.dev/drk_laboratory/articles/8ca12fa8f82586)」を参照。
 
 ## 書籍について
 
